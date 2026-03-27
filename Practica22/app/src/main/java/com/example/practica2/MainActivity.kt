@@ -1,20 +1,24 @@
 package com.example.practica2
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.practica2.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var b: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        b = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(b.root)
+
+        if (SessionManager.isLoggedIn(this)) {
+            startActivity(Intent(this, TasksActivity::class.java))
+            finish(); return
         }
+
+        b.btnLogin.setOnClickListener { startActivity(Intent(this, LoginActivity::class.java)) }
+        b.btnRegister.setOnClickListener { startActivity(Intent(this, RegisterActivity::class.java)) }
     }
 }
