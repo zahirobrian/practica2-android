@@ -1,0 +1,15 @@
+# Android
+*.iml
+.gradle/
+local.properties
+.idea/
+build/
+*.apk
+*.aab
+
+# Node
+backend/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
